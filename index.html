@@ -2,26 +2,29 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Angels Грузия мини-апп</title>
-<meta name="claude:search" content="Демо мини-приложения для Telegram: карманный помощник по Грузии с разделами о поездке и подбором квартиры. Чек-лист перед поездкой, зимние направления, акции застройщиков с фото, квиз подбора и калькулятор рассрочки. Зелёно-кремовый мобильный интерфейс с нижней навигацией, похож на Telegram Mini App.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Грузия в кармане</title>
+<meta name="claude:search" content="Мини-приложение для Telegram: карманный помощник по Грузии и подбор квартиры в Тбилиси и Батуми. Чек-лист перед поездкой с хинкали в награду, зимние направления с иллюстрациями, каталог из 34 предложений с фильтрами по цели, городу, бюджету и взносу. Тёмно-зелёный и кремовый мобильный интерфейс.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0F1D19);--card:light-dark(#FFFFFF,#182A24);--ink:light-dark(#1E2421,#EFEAE0);--mut:light-dark(#6B6E68,#9DB0A8);--g:#1F5A4A;--g2:#386858;--mint:#8FC2AE;--cream:#EFEAE0;--line:light-dark(#E4DED2,#24392F)}
+:root{color-scheme:light dark;--bg:light-dark(#F3EFE6,#0D1A16);--card:light-dark(#FFFDF8,#15251F);--ink:light-dark(#1B221F,#EFEAE0);--mut:light-dark(#6E716A,#93A69E);--g:#1F5A4A;--g2:#386858;--deep:#123A30;--mint:#8FC2AE;--cream:#EFEAE0;--gold:#C9A86A;--line:light-dark(#E6DFD1,#22362E);--sh:light-dark(0 10px 30px -18px rgba(18,58,48,.45),0 10px 30px -18px rgba(0,0,0,.8))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
-h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
-.app{max-width:480px;margin:0 auto;min-height:100%;padding-bottom:96px}
-.sec{padding:0 16px;margin-top:22px}
-.sec h2{font-size:20px;font-weight:800;margin-bottom:12px}
-.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;margin:0 -16px;scrollbar-width:none}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding-bottom:100px}
+.sec{padding:0 18px;margin-top:28px}
+.sec>h2{font-size:22px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.sec>h2 small{font-size:13px;color:var(--mut);font-weight:600}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .demo{font-size:13px;color:var(--mut);margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,52 +32,68 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
 <div class="app">
 
 <style>
-.top{background:var(--g);color:var(--cream);padding:18px 16px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.top svg.mtn{position:absolute;right:-20px;bottom:-6px;width:260px;opacity:.9}
+.top{background:radial-gradient(130% 100% at 100% 0%,#2C6E5B 0%,#1F5A4A 45%,#123A30 100%);color:var(--cream);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.top svg.mtn{position:absolute;right:-30px;bottom:0;width:330px}
 .hi{display:flex;align-items:center;gap:12px;position:relative}
-.av{width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--g);display:grid;place-items:center;font-weight:800}
+.av{width:46px;height:46px;border-radius:50%;background:var(--cream);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 0 0 3px rgba(239,234,224,.18)}
 .hi small{display:block;color:var(--mint);font-size:13px}
 .hi b{font-size:18px}
-.top h1{font-size:30px;font-weight:800;margin:20px 0 14px;max-width:270px;position:relative}
-.seg{display:flex;background:rgba(239,234,224,.14);border-radius:14px;padding:4px;position:relative;max-width:300px}
-.seg button{flex:1;border:0;background:none;padding:10px 0;border-radius:11px;font-weight:700;font-size:15px;color:var(--cream);cursor:pointer;min-height:44px}
+.top h1{font-size:44px;margin:22px 0 4px;position:relative;line-height:1}
+.top p{margin:0 0 18px;color:rgba(239,234,224,.8);font-size:15px;position:relative;max-width:250px}
+.seg{display:flex;background:rgba(239,234,224,.12);border:1px solid rgba(239,234,224,.16);border-radius:16px;padding:4px;position:relative;max-width:310px;backdrop-filter:blur(6px)}
+.seg button{flex:1;border:0;background:none;padding:10px 0;border-radius:12px;font-weight:700;font-size:15px;color:var(--cream);cursor:pointer;min-height:44px}
 .seg button.on{background:var(--cream);color:var(--g)}
 </style>
 <header class="top">
- <svg class="mtn" viewBox="0 0 260 120" aria-hidden="true"><path d="M0 120 L70 40 L105 78 L150 18 L210 90 L260 55 L260 120Z" fill="#386858"/><path d="M150 18 L168 40 L158 38 L150 48 L142 38 L132 42Z" fill="#EFEAE0"/><path d="M70 40 L82 54 L74 52 L70 58 L64 52 L58 54Z" fill="#EFEAE0" opacity=".8"/><path d="M0 120 L40 92 L80 112 L130 84 L190 118 L260 96 L260 120Z" fill="#173F35"/></svg>
- <div class="hi"><div class="av">М</div><div><small>Добрый вечер</small><b>Мария</b></div></div>
- <h1 id="ttl">Грузия в кармане</h1>
- <div class="seg" role="tablist"><button id="m-trip" class="on">Еду в Грузию</button><button id="m-home">Ищу жильё</button></div>
+ <svg class="mtn" viewBox="0 0 330 150" aria-hidden="true">
+  <path d="M0 150 L90 46 L130 92 L190 14 L262 108 L330 62 L330 150Z" fill="#2C6E5B" opacity=".75"/>
+  <path d="M190 14 L212 42 L200 39 L190 52 L180 39 L168 44Z" fill="#EFEAE0"/>
+  <path d="M90 46 L104 63 L95 61 L90 68 L84 61 L77 63Z" fill="#EFEAE0" opacity=".85"/>
+  <path d="M0 150 L50 116 L100 140 L160 104 L230 146 L330 118 L330 150Z" fill="#123A30"/>
+  <circle cx="280" cy="30" r="10" fill="#C9A86A" opacity=".9"/>
+ </svg>
+ <div class="hi"><div class="av" id="av">А</div><div><small id="greet">Добро пожаловать</small><b id="uname">Гость</b></div></div>
+ <h1 class="serif" id="ttl">Грузия в кармане</h1>
+ <p id="sub">Всё для поездки и жизни в Грузии в одном месте</p>
+ <div class="seg"><button id="m-trip" class="on">Еду в Грузию</button><button id="m-home">Ищу жильё</button></div>
 </header>
 
 <main id="v-trip">
 <style>
 .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.now div{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
-.now small{display:block;font-size:13px;color:var(--mut)}
-.now b{font-size:17px;display:block;margin-top:2px}
+.now>*{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh);text-align:start}
+.now small{display:block;font-size:13px;color:var(--mut);line-height:1.25}
+.now b{font-size:17px;display:block;margin-top:3px;line-height:1.2}
 .ok{color:#2E8B57}
-.wt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:start;cursor:pointer;min-height:44px}
+.wt{cursor:pointer;min-height:44px}
 .wt #wn{color:var(--g2);font-weight:700}
-.wt #wn:after{content:' ›'}
-.wx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:8px}
-.wx .chips{display:flex;gap:6px;flex-wrap:wrap}
-.wx .chips button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
-.wx .chips button.on{background:var(--g);border-color:var(--g);color:var(--cream)}
-.wv{display:flex;align-items:baseline;gap:10px;margin-top:10px}
-.wv b{font-size:34px;font-weight:800;letter-spacing:-.03em}
-.wv span{color:var(--mut)}.warn{color:#C2410C}
-.chk{background:var(--card);border-radius:22px;padding:16px;border:1px solid var(--line)}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;background:var(--g2);width:0;transition:width .3s}
-.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
-.chk input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
-.chk label span small{display:block;color:var(--mut);font-size:13px}
-.dst{flex:0 0 72%;scroll-snap-align:start;border-radius:22px;padding:16px;color:var(--cream);min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.dst h3{font-size:22px;font-weight:800}
-.dst p{margin:4px 0 0;font-size:14px;opacity:.92}
-.dst em{position:absolute;top:14px;left:16px;font-style:normal;font-size:13px;font-weight:700;background:rgba(239,234,224,.2);padding:4px 10px;border-radius:99px}
-.lnk{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:8px;text-decoration:none;color:inherit;min-height:56px}
+.wt #wn:after{content:" ›"}
+.kh{padding:18px;position:relative;overflow:hidden}
+.kh h2{font-size:22px;font-weight:800}
+.kh p{margin:4px 0 12px;color:var(--mut);font-size:14px}
+.plate{display:flex;gap:6px;align-items:flex-end;min-height:46px;padding:8px 12px;border-radius:999px;background:light-dark(#F1EADB,#1D3129);margin-bottom:6px}
+.plate svg{width:34px;height:34px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.plate svg.off{opacity:.18;transform:scale(.8)}
+.kh label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.kh input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
+.kh label small{display:block;color:var(--mut);font-size:13px}
+.win{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,26,21,.55);z-index:20;padding:24px}
+.win.show{display:grid}
+.win .box{background:var(--card);border-radius:28px;padding:26px 22px;text-align:center;max-width:340px;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.win .box svg{width:120px;height:120px;animation:bob 1.6s ease-in-out infinite}
+.win h3{font-size:24px;margin:8px 0 6px}
+.win p{color:var(--mut);margin:0 0 16px}
+.fly{position:fixed;z-index:21;width:30px;height:30px;pointer-events:none;animation:fly 1.4s ease-out forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.dst{flex:0 0 76%;scroll-snap-align:start;border-radius:24px;overflow:hidden;color:var(--cream);text-decoration:none;position:relative;box-shadow:var(--sh)}
+.dst svg{display:block;width:100%;height:150px}
+.dst div{padding:12px 16px 16px;background:var(--deep)}
+.dst h3{font-size:22px}
+.dst p{margin:4px 0 0;font-size:14px;opacity:.88}
+.dst em{position:absolute;top:12px;left:12px;font-style:normal;font-size:13px;font-weight:700;background:rgba(18,58,48,.7);padding:4px 10px;border-radius:99px}
+.lnk{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;margin-bottom:8px;text-decoration:none;color:inherit;min-height:58px;border-radius:20px}
 .lnk b{font-weight:700}.lnk small{display:block;color:var(--mut);font-size:13px}
 .lnk:after{content:"›";font-size:24px;color:var(--mut)}
 </style>
@@ -85,14 +104,14 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
   <div><small>Крестовый перевал</small><b class="ok">Открыт</b></div>
   <button class="wt" id="wc" aria-label="Сменить город"><small id="wn"></small><b id="wt"></b><small id="wd"></small></button>
  </div>
- <p class="demo">Демо-данные. Нажмите на погоду, чтобы сменить город. В рабочей версии курс Нацбанка, перевал и погода обновляются сами</p>
+ <p class="demo">Демо-данные. Нажмите на погоду, чтобы сменить город</p>
 </section>
 
 <section class="sec">
- <div class="chk">
-  <h2 style="margin:0">Перед поездкой</h2>
-  <div class="bar"><i id="pb"></i></div>
-  <small id="pt" style="color:var(--mut);font-size:13px"></small>
+ <div class="card kh">
+  <h2>Соберите хинкали</h2>
+  <p id="kp">Отметьте, что уже готово к поездке. За каждый пункт хинкали на тарелку</p>
+  <div class="plate" id="plate"></div>
   <div id="cl"></div>
  </div>
 </section>
@@ -104,62 +123,68 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
 
 <section class="sec">
  <h2>Путеводитель</h2>
- <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/7"><span><b>Едем в Грузию</b><small>Въезд, страховка, деньги, связь</small></span></a>
- <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/228"><span><b>Дороги и машина</b><small>Перевалы, аренда, резина, ДТП</small></span></a>
- <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/229"><span><b>Куда поехать и что посмотреть</b><small>Маршруты, еда, где остановиться</small></span></a>
- <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/1"><span><b>Обсуждение и вопросы</b><small>Спросите, вам ответят</small></span></a>
+ <a class="card lnk" href="https://t.me/AngelsInvestmentGeorgia/7"><span><b>Едем в Грузию</b><small>Въезд, страховка, деньги, связь</small></span></a>
+ <a class="card lnk" href="https://t.me/AngelsInvestmentGeorgia/228"><span><b>Дороги и машина</b><small>Перевалы, аренда, резина, ДТП</small></span></a>
+ <a class="card lnk" href="https://t.me/AngelsInvestmentGeorgia/229"><span><b>Куда поехать и что посмотреть</b><small>Маршруты, еда, где остановиться</small></span></a>
+ <a class="card lnk" href="https://t.me/AngelsInvestmentGeorgia/1"><span><b>Обсуждение и вопросы</b><small>Спросите, вам ответят</small></span></a>
 </section>
 </main>
 
 <main id="v-home" hidden>
 <style>
-.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
-.q h3{font-size:15px;color:var(--mut);font-weight:600;margin:14px 0 8px}
+.q{padding:18px}
+.q h3{font-size:14px;color:var(--mut);font-weight:700;margin:16px 0 8px}
 .q h3:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:9px 15px;font-weight:600;cursor:pointer;min-height:44px}
 .chips button.on{background:var(--g);border-color:var(--g);color:var(--cream)}
 input[type=range]{width:100%;accent-color:var(--g);height:44px}
-.big{font-size:28px;font-weight:800;letter-spacing:-.02em}
-.of{flex:0 0 84%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.of img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.of div{padding:14px 16px 16px}
-.of h3{font-size:19px;font-weight:800}
-.of small{color:var(--mut);font-size:13px}
-.of dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:15px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.of{flex:0 0 84%;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;position:relative;background:linear-gradient(150deg,#2C6E5B,#123A30);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ini{position:absolute;inset:0;display:grid;place-items:center;color:rgba(239,234,224,.9);font-size:40px;text-align:center;padding:20px}
+.ph .src{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,253,248,.92);color:var(--g)}
+.ph .src.ny{background:var(--gold);color:#2A2010}
+.of>div{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;background:light-dark(#E3F0EA,#1F3A30);color:light-dark(#1F5A4A,#8FC2AE);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.of h3{font-size:20px;font-weight:800}
+.of>div>small{color:var(--mut);font-size:13px}
+.of dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;font-size:15px}
 .of dt{color:var(--mut)}.of dd{margin:0;font-weight:800;text-align:end}
-.tag{display:inline-block;background:var(--mint);color:#173F35;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:6px}
-.cta{display:block;width:100%;border:0;background:var(--g);color:var(--cream);font-weight:800;padding:14px;border-radius:16px;cursor:pointer;min-height:48px}
+.of .nt{font-size:12px;color:var(--mut);margin:-6px 0 12px}
+.cta{display:block;width:100%;border:0;background:var(--g);color:var(--cream);font-weight:800;padding:14px;border-radius:16px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;margin-top:auto}
 .cta.alt{background:none;color:var(--g);border:1.5px solid var(--g)}
-.empty{padding:20px;text-align:center;color:var(--mut)}
-.calc{background:var(--g);color:var(--cream);border-radius:22px;padding:16px}
+:root[data-theme=dark] .cta.alt{color:var(--mint);border-color:var(--mint)}
+.empty{padding:22px;text-align:center;color:var(--mut);flex:0 0 100%}
+.calc{background:radial-gradient(130% 100% at 100% 0%,#2C6E5B,#123A30);color:var(--cream);border-radius:24px;padding:18px}
 .calc label{display:block;font-size:14px;margin-top:10px;color:var(--mint)}
 .calc .big{margin-top:12px}
 </style>
 <section class="sec">
- <div class="q">
+ <div class="card q">
   <h3>Зачем квартира</h3>
-  <div class="chips" id="f-goal"><button data-v="live" class="on">Жить</button><button data-v="rent">Сдавать</button><button data-v="inv">Вложить</button></div>
+  <div class="chips" id="f-goal"><button data-v="all">Любая</button><button data-v="live">Жить</button><button data-v="rent">Сдавать</button><button data-v="inv">Вложить</button></div>
   <h3>Город</h3>
-  <div class="chips" id="f-city"><button data-v="all" class="on">Неважно</button><button data-v="Тбилиси">Тбилиси</button><button data-v="Батуми">Батуми</button></div>
-  <h3>Сколько готовы платить в месяц</h3>
+  <div class="chips" id="f-city"><button data-v="all">Неважно</button><button data-v="Тбилиси">Тбилиси</button><button data-v="Батуми">Батуми</button></div>
+  <h3>Платёж в месяц до</h3>
   <div class="big" id="bv"></div>
-  <input type="range" id="budget" min="400" max="3000" step="50" value="1000" aria-label="Бюджет в месяц">
+  <input type="range" id="budget" min="400" max="8000" step="100" aria-label="Платёж в месяц">
   <h3>Первый взнос</h3>
-  <div class="chips" id="f-down"><button data-v="any" class="on">Есть</button><button data-v="zero">Хочу без взноса</button></div>
+  <div class="chips" id="f-down"><button data-v="any">Есть</button><button data-v="zero">Без взноса</button></div>
  </div>
 </section>
 
 <section class="sec">
- <h2 id="rh">Подходит вам</h2>
+ <h2><span id="rh">Подходит вам</span><small id="rc"></small></h2>
  <div class="row" id="ol"></div>
- <p class="demo">Новогодние акции застройщиков до 7 января, Parallel до 31 декабря</p>
+ <p class="demo">Акции из постов канала и каталог сайта Angels Investment. Платёж со знаком ≈ рассчитан примерно: ипотека, взнос 20%, 10 лет. Наличие квартир уточняйте</p>
 </section>
 
 <section class="sec">
  <div class="calc">
-  <h2 style="margin:0">Посчитать рассрочку</h2>
-  <label for="cp">Цена квартиры, $</label><input type="range" id="cp" min="50000" max="300000" step="1000" value="120000">
+  <h2 style="margin:0;font-size:22px">Посчитать рассрочку</h2>
+  <label for="cp">Цена квартиры, $</label><input type="range" id="cp" min="40000" max="300000" step="1000" value="120000">
   <label for="cd">Первый взнос, %</label><input type="range" id="cd" min="0" max="50" step="5" value="10">
   <label for="cm">Срок, месяцев</label><input type="range" id="cm" min="6" max="60" step="6" value="36">
   <div class="big" id="cr"></div>
@@ -168,13 +193,20 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 </section>
 
 <section class="sec">
- <button class="cta" id="lead">Подобрать с экспертом</button>
- <p class="demo" id="lm">В Telegram имя и контакт подставятся сами, без анкет</p>
+ <a class="cta" id="lead" href="https://t.me/angels_investment">Подобрать с экспертом</a>
+ <p class="demo">Ответим в Telegram в течение дня</p>
 </section>
 </main>
 
+<div class="win" id="win"><div class="box">
+ <svg id="bigk" viewBox="0 0 64 64"></svg>
+ <h3 class="serif">Вы готовы к Грузии!</h3>
+ <p>Все 5 хинкали собраны. Первый настоящий съешьте в Тбилиси, хвостик оставьте на тарелке, так принято</p>
+ <button class="cta" id="wclose">Гаумарджос!</button>
+</div></div>
+
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,253,248,.92),rgba(21,37,31,.92));backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
 nav div{display:flex;max-width:480px;width:100%}
 nav button{flex:1;border:0;background:none;padding:6px 0;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -189,45 +221,67 @@ nav button.on{color:var(--g)}
 </div></nav>
 
 </div>
+<script src="data.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
-const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg&&tg.initData!==undefined){try{tg.ready();tg.expand();const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.first_name){document.querySelector('.hi b').textContent=u.first_name;document.querySelector('.av').textContent=u.first_name[0].toUpperCase();}
- const h=new Date().getHours();document.querySelector('.hi small').textContent=h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink(a.href);}});}catch(e){}}
-const goTG=u=>{if(tg&&tg.openTelegramLink&&tg.initData)tg.openTelegramLink(u);else location.href=u;};
+const S=(()=>{try{return JSON.parse(localStorage.getItem('ang2')||'{}')}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem('ang2',JSON.stringify(S))}catch(e){}};
+const tg=window.Telegram&&window.Telegram.WebApp;const inTG=!!(tg&&tg.initData);
+const go=u=>{if(inTG&&/^https:\/\/t\.me\//.test(u))tg.openTelegramLink(u);else if(inTG)tg.openLink(u);else location.href=u;};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&inTG){e.preventDefault();go(a.href);}});
+const h=new Date().getHours();$('greet').textContent=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+if(inTG){try{tg.ready();tg.expand();const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.first_name){$('uname').textContent=u.first_name;$('av').textContent=u.first_name[0].toUpperCase();}}catch(e){}}
 
-const S=(()=>{try{return JSON.parse(localStorage.getItem('ang')||'{}')}catch(e){return{}}})();
-const save=()=>{try{localStorage.setItem('ang',JSON.stringify(S))}catch(e){}};
-
-const CL=[["Страховка","Обязательна с 1 января 2026, оформите до вылета"],["Наличные","Немного долларов или лари на такси и рынок"],["Сим-карта или eSIM","Magti, Silknet, Cellfie: продаются прямо в аэропорту"],["Офлайн-карты","Скачайте карту Грузии: в горах связь пропадает"],["Номер 112","Единый экстренный номер: полиция, скорая, спасатели"]];
-S.ch=S.ch||[];
-const drawCL=()=>{$('cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${S.ch[i]?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
- const n=S.ch.filter(Boolean).length;$('pb').style.width=n/CL.length*100+'%';$('pt').textContent=n===CL.length?'Всё готово, хорошей поездки':`Готово ${n} из ${CL.length}`;};
-$('cl').addEventListener('change',e=>{S.ch[+e.target.id.slice(1)]=e.target.checked;save();drawCL();});
-drawCL();
-
+// погода
 const W=[["Тбилиси","+6°","облачно"],["Батуми","+11°","солнечно"],["Гудаури","−6°","снег"],["Казбеги","−9°","ясно"]];
-S.w=S.w||'0';
-const drawW=()=>{const w=W[+S.w];$('wn').textContent=w[0];$('wt').textContent=w[1];$('wd').textContent=w[2];};
-$('wc').onclick=()=>{S.w=String((+S.w+1)%W.length);save();drawW();};drawW();
-const D=[["Казбеги","Горы и церковь Гергети, 3 часа от Тбилиси","#2F3D25,#386858","Снежно"],["Гудаури","Лыжи для всех уровней, рядом с перевалом","#1F5A4A,#4F8F7A","Лыжи"],["Сванетия","Местия и Тетнулди: фрирайд и башни","#173F35,#2E2F31","Фрирайд"],["Кахетия","Вино и Сигнахи, теплее, чем в горах","#5A4632,#386858","Тепло"],["Батуми","Море зимой, мягкая погода и тишина","#1F4A5A,#386858","Тепло"]];
-$('dl').innerHTML=D.map(d=>`<div class="dst" style="background:linear-gradient(160deg,${d[2]})"><em>${d[3]}</em><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+S.w=S.w||0;
+const drawW=()=>{const w=W[S.w];$('wn').textContent=w[0];$('wt').textContent=w[1];$('wd').textContent=w[2];};
+$('wc').onclick=()=>{S.w=(S.w+1)%W.length;save();drawW();};drawW();
 
-const O=[
- {n:"ЖК Hisni",c:"Тбилиси",img:"img/hisni.jpg",t:"Скидка 14%",price:143636,op:[[7182,479],[0,718]],note:"1+1, вид на Мтацминду",g:["live","inv"]},
- {n:"Terrametric",c:"Тбилиси",img:"img/ter.jpg",t:"Терраса в подарок",price:258601,op:[[51720,2456]],note:"146 м², бассейн, сосны",g:["live"]},
- {n:"Chantan",c:"Тбилиси",img:"img/chan.jpg",t:"Без взноса",price:80100,op:[[0,760]],note:"Студия от Biograpi Living",g:["rent","inv","live"]},
- {n:"Metropol Parallel",c:"Батуми",img:"img/par.jpg",t:"0% на 17 месяцев",price:85337,op:[[0,5020],[17067,1000]],note:"1+1 у Аллеи Героев",g:["rent","inv"]},
- {n:"ЖК Imperial",c:"Батуми",img:"img/imp.jpg",t:"Последняя такая",price:82950,op:[[8295,790]],note:"47 м², клубный дом у моря",g:["rent","inv","live"]}];
-const f=S.f||{goal:"live",city:"all",down:"any",budget:1000};
+// хинкали
+const K='<path d="M32 10c-2 0-3 2-3 4 0 1 .5 2 1 2.5C20 20 10 30 10 41c0 8 10 13 22 13s22-5 22-13c0-11-10-21-20-24.5.5-.5 1-1.5 1-2.5 0-2-1-4-3-4z" fill="#F4ECDC" stroke="#C9B48E" stroke-width="2"/><path d="M30 17c-4 6-8 16-9 30M34 17c4 6 8 16 9 30M32 18v30M26 18c-7 6-12 14-13 24M38 18c7 6 12 14 13 24" stroke="#D9C7A4" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="55" rx="18" ry="2.5" fill="#000" opacity=".08"/>';
+const CL=[["Страховка","Обязательна с 1 января 2026, оформите до вылета"],["Наличные","Немного долларов или лари на такси и рынок"],["Сим-карта или eSIM","Magti, Silknet, Cellfie продаются прямо в аэропорту"],["Офлайн-карты","Скачайте карту Грузии: в горах связь пропадает"],["Номер 112","Единый номер: полиция, скорая, спасатели"]];
+S.ch=S.ch||[];
+$('bigk').innerHTML=K;
+const drawK=(fx)=>{const n=CL.filter((c,i)=>S.ch[i]).length;
+ $('plate').innerHTML=CL.map((c,i)=>`<svg viewBox="0 0 64 64" class="${i<n?'':'off'}">${K}</svg>`).join('');
+ $('cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${S.ch[i]?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
+ $('kp').textContent=n===CL.length?'Все хинкали на тарелке, можно ехать':`На тарелке ${n} из ${CL.length}. За каждый готовый пункт ещё один хинкали`;
+ if(fx&&n===CL.length)win();};
+const win=()=>{$('win').classList.add('show');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=$('win').getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 64 64');s.classList.add('fly');s.innerHTML=K;
+  s.style.left=r.width/2-15+'px';s.style.top=r.height/2-15+'px';const a=Math.random()*6.28,d=140+Math.random()*120;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}
+ if(inTG&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');};
+$('cl').addEventListener('change',e=>{S.ch[+e.target.id.slice(1)]=e.target.checked;save();drawK(true);if(inTG&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');});
+$('wclose').onclick=()=>$('win').classList.remove('show');
+drawK(false);
+
+// направления: иллюстрации
+const sky=(a,b)=>`<defs><linearGradient id="s${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="150" fill="url(#s${a.slice(1)})"/>`;
+const ART={
+ kaz:sky('#9DB8C6','#E4E9E6')+'<path d="M0 150L70 50l40 40 50-75 70 95 70-40v80z" fill="#5E7F8C"/><path d="M160 15l22 32-10-3-12 12-10-12-12 5z" fill="#fff"/><path d="M0 150l60-40 60 25 60-35 120 50z" fill="#2F4F45"/><path d="M118 86h14v-8l7-8 7 8v8h6v18h-34z" fill="#EFEAE0"/><path d="M139 64v-6" stroke="#EFEAE0" stroke-width="2"/>',
+ gud:sky('#A9C5D6','#F2F4F2')+'<path d="M0 150L90 40l60 60 40-30 110 80z" fill="#fff"/><path d="M0 150L90 40l10 30-30 80z" fill="#DCE6EA"/><path d="M40 150l120-110" stroke="#2E2F31" stroke-width="1.5"/><rect x="95" y="80" width="10" height="7" fill="#C2410C"/><rect x="125" y="54" width="10" height="7" fill="#C2410C"/><path d="M0 150l300-30v30z" fill="#E8EEF0"/>',
+ sva:sky('#3E5A6E','#8DA3AE')+'<path d="M0 150L60 60l50 50 70-95 60 70 60-30v95z" fill="#E7EDEF"/><path d="M0 150l300 0v-30l-300 10z" fill="#24382F"/><rect x="200" y="70" width="18" height="60" fill="#B8A88A"/><path d="M196 70l13-14 13 14z" fill="#8A7A5E"/><rect x="226" y="86" width="14" height="44" fill="#A8987A"/><path d="M223 86l10-11 10 11z" fill="#7A6A4E"/>',
+ kak:sky('#E8C8A0','#F3E6D2')+'<circle cx="230" cy="45" r="18" fill="#F6D8A8"/><path d="M0 110q75-30 150 0t150 0v40H0z" fill="#7C8F5A"/><g stroke="#4E6136" stroke-width="3" stroke-linecap="round">'+[0,1,2,3,4,5,6].map(i=>`<path d="M${10+i*45} 150 q20-30 40-38"/>`).join('')+'</g><path d="M40 92h26v-12l13-12 13 12v12" fill="#EFEAE0" opacity=".9"/>',
+ bat:sky('#9CC3D0','#F0EBDD')+'<path d="M0 110h300v40H0z" fill="#3E7F8E"/><path d="M0 118q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0" stroke="#CFE6EA" stroke-width="2" fill="none"/><rect x="180" y="40" width="16" height="70" fill="#E9E3D6"/><rect x="200" y="55" width="22" height="55" fill="#D8D1C2"/><path d="M188 40l0-16" stroke="#E9E3D6" stroke-width="3"/><path d="M40 110q10-50 4-70m-4 70q-14-40-30-55m34 55q16-35 36-44" stroke="#2F4F45" stroke-width="3" fill="none"/>'};
+const D=[["kaz","Казбеги","Горы и церковь Гергети, 3 часа от Тбилиси","Снежно"],["gud","Гудаури","Лыжи для всех уровней, рядом с перевалом","Лыжи"],["sva","Сванетия","Местия и Тетнулди: фрирайд и сванские башни","Фрирайд"],["kak","Кахетия","Вино и Сигнахи, теплее, чем в горах","Тепло"],["bat","Батуми","Море зимой, мягкая погода и тишина","Тепло"]];
+$('dl').innerHTML=D.map(d=>`<a class="dst" href="https://t.me/AngelsInvestmentGeorgia/229"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice">${ART[d[0]]}</svg><em>${d[3]}</em><div><h3 class="serif">${d[1]}</h3><p>${d[2]}</p></div></a>`).join('');
+
+// каталог
+const O=window.CATALOG||[];
+const f=Object.assign({goal:'all',city:'all',down:'any',budget:2500},S.f||{});
 const fmt=n=>'$'+Math.round(n).toLocaleString('ru-RU');
-const chips=(id,k)=>{const el=$(id);el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===f[k]));el.onclick=e=>{if(!e.target.dataset.v)return;f[k]=e.target.dataset.v;S.f=f;save();chips(id,k);drawO();};};
-const drawO=()=>{$('bv').textContent=fmt(f.budget)+' в месяц';$('budget').value=f.budget;
- const r=O.map(o=>{const ops=f.down==='zero'?o.op.filter(x=>x[0]===0):o.op;const b=ops.sort((a,z)=>a[1]-z[1])[0];return b&&{...o,dv:b[0],m:b[1]}}).filter(o=>o&&(f.city==='all'||o.c===f.city)&&o.g.includes(f.goal)&&o.m<=f.budget);
- $('rh').textContent=r.length?`Подходит вам: ${r.length}`:'Подходит вам';
- $('ol').innerHTML=r.length?r.map(o=>`<article class="of"><img src="${o.img}" alt="${o.n}"><div><span class="tag">${o.t}</span><h3>${o.n}</h3><small>${o.c} · ${o.note}</small><dl><dt>Цена</dt><dd>${fmt(o.price)}</dd><dt>Взнос</dt><dd>${fmt(o.dv)}</dd><dt>Платёж</dt><dd>${fmt(o.m)} в мес.</dd></dl><button class="cta alt" data-n="${o.n}">Хочу расчёт</button></div></article>`).join(''):`<div class="empty">Под этот бюджет акций сейчас нет. Увеличьте сумму или оставьте заявку: эксперт найдёт похожее</div>`;};
+const SRC={ny:['Новогодняя акция','Получить подборку'],tg:['Пост в канале','Открыть пост'],site:['На сайте','Смотреть на сайте']};
+const chips=(id,k)=>{const el=$(id);el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===f[k]));el.onclick=e=>{const v=e.target.dataset.v;if(!v)return;f[k]=v;S.f=f;save();chips(id,k);drawO();};};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const drawO=()=>{$('bv').textContent=fmt(f.budget);$('budget').value=f.budget;
+ const r=O.map(o=>{const ops=(f.down==='zero'?o.op.filter(x=>x[0]===0):o.op).slice().sort((a,b)=>a[1]-b[1]);const b=ops[0];return b?{...o,b}:null})
+  .filter(o=>o&&(f.city==='all'||o.c===f.city)&&(f.goal==='all'||o.g.includes(f.goal))&&o.b[1]<=f.budget)
+  .sort((a,b)=>(a.src==='ny'?0:a.src==='tg'?1:2)-(b.src==='ny'?0:b.src==='tg'?1:2)||a.b[1]-b.b[1]);
+ $('rc').textContent=r.length?`${r.length} из ${O.length}`:'';
+ $('ol').innerHTML=r.length?r.map(o=>`<article class="card of"><div class="ph">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.n)}" loading="lazy" onerror="this.remove()">`:''}<span class="ini serif">${o.img?'':esc(o.d)}</span><span class="src ${o.src==='ny'?'ny':''}">${SRC[o.src][0]}</span></div><div><span class="tag">${esc(o.tag)}</span><h3>${esc(o.n)}</h3><small>${esc(o.c)} · ${esc(o.note)}</small><dl><dt>Цена</dt><dd>${o.src==='site'?'от ':''}${fmt(o.price)}</dd><dt>Взнос</dt><dd>${fmt(o.b[0])}</dd><dt>Платёж</dt><dd>${o.est?'≈ ':''}${fmt(o.b[1])} в мес.</dd></dl><p class="nt">${esc(o.b[2])}</p><a class="cta alt" href="${esc(o.url)}">${SRC[o.src][1]}</a></div></article>`).join(''):`<div class="empty card">Под такие условия сейчас ничего нет. Поднимите платёж или напишите эксперту: подберём похожее</div>`;
+ $('ol').scrollLeft=0;};
 chips('f-goal','goal');chips('f-city','city');chips('f-down','down');
 $('budget').oninput=e=>{f.budget=+e.target.value;S.f=f;save();drawO();};
 drawO();
@@ -236,14 +290,11 @@ const calc=()=>{const p=+$('cp').value,d=+$('cd').value,m=+$('cm').value,dv=p*d/
  $('cr').textContent=fmt((p-dv)/m)+' в месяц';$('cs').textContent=`Цена ${fmt(p)} · взнос ${fmt(dv)} · ${m} мес. без процентов`;};
 ['cp','cd','cm'].forEach(i=>$(i).oninput=calc);calc();
 
-const lead=n=>{$('lm').textContent=n?`Демо: заявка на ${n} ушла бы эксперту с вашим именем из Telegram`:'Демо: заявка ушла бы эксперту с вашим именем из Telegram';};
-$('lead').onclick=()=>lead();
-$('ol').onclick=e=>{if(e.target.dataset.n)lead(e.target.dataset.n);};
-
-const show=v=>{$('v-trip').hidden=v!=='trip';$('v-home').hidden=v!=='home';$('m-trip').classList.toggle('on',v==='trip');$('m-home').classList.toggle('on',v==='home');$('n-trip').classList.toggle('on',v==='trip');$('n-home').classList.toggle('on',v==='home');$('ttl').textContent=v==='trip'?'Грузия в кармане':'Своя квартира в Грузии';S.v=v;save();scrollTo(0,0);};
+const show=v=>{$('v-trip').hidden=v!=='trip';$('v-home').hidden=v!=='home';['m','n'].forEach(p=>{$(p+'-trip').classList.toggle('on',v==='trip');$(p+'-home').classList.toggle('on',v==='home');});
+ $('ttl').textContent=v==='trip'?'Грузия в кармане':'Своя квартира';$('sub').textContent=v==='trip'?'Всё для поездки и жизни в Грузии в одном месте':`${O.length} предложений в Тбилиси и Батуми`;S.v=v;save();scrollTo(0,0);};
 $('m-trip').onclick=$('n-trip').onclick=()=>show('trip');
 $('m-home').onclick=$('n-home').onclick=()=>show('home');
-$('n-ask').onclick=()=>goTG('https://t.me/AngelsInvestmentGeorgia/1');
+$('n-ask').onclick=()=>go('https://t.me/AngelsInvestmentGeorgia/1');
 show(S.v||'trip');
 }
 </script>
