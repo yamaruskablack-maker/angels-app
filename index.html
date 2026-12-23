@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angels Грузия мини-апп</title>
+<meta name="claude:search" content="Демо мини-приложения для Telegram: карманный помощник по Грузии с разделами о поездке и подбором квартиры. Чек-лист перед поездкой, зимние направления, акции застройщиков с фото, квиз подбора и калькулятор рассрочки. Зелёно-кремовый мобильный интерфейс с нижней навигацией, похож на Telegram Mini App.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0F1D19);--card:light-dark(#FFFFFF,#182A24);--ink:light-dark(#1E2421,#EFEAE0);--mut:light-dark(#6B6E68,#9DB0A8);--g:#1F5A4A;--g2:#386858;--mint:#8FC2AE;--cream:#EFEAE0;--line:light-dark(#E4DED2,#24392F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding-bottom:96px}
+.sec{padding:0 16px;margin-top:22px}
+.sec h2{font-size:20px;font-weight:800;margin-bottom:12px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;margin:0 -16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.demo{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{background:var(--g);color:var(--cream);padding:18px 16px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.top svg.mtn{position:absolute;right:-20px;bottom:-6px;width:260px;opacity:.9}
+.hi{display:flex;align-items:center;gap:12px;position:relative}
+.av{width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--g);display:grid;place-items:center;font-weight:800}
+.hi small{display:block;color:var(--mint);font-size:13px}
+.hi b{font-size:18px}
+.top h1{font-size:30px;font-weight:800;margin:20px 0 14px;max-width:270px;position:relative}
+.seg{display:flex;background:rgba(239,234,224,.14);border-radius:14px;padding:4px;position:relative;max-width:300px}
+.seg button{flex:1;border:0;background:none;padding:10px 0;border-radius:11px;font-weight:700;font-size:15px;color:var(--cream);cursor:pointer;min-height:44px}
+.seg button.on{background:var(--cream);color:var(--g)}
+</style>
+<header class="top">
+ <svg class="mtn" viewBox="0 0 260 120" aria-hidden="true"><path d="M0 120 L70 40 L105 78 L150 18 L210 90 L260 55 L260 120Z" fill="#386858"/><path d="M150 18 L168 40 L158 38 L150 48 L142 38 L132 42Z" fill="#EFEAE0"/><path d="M70 40 L82 54 L74 52 L70 58 L64 52 L58 54Z" fill="#EFEAE0" opacity=".8"/><path d="M0 120 L40 92 L80 112 L130 84 L190 118 L260 96 L260 120Z" fill="#173F35"/></svg>
+ <div class="hi"><div class="av">М</div><div><small>Добрый вечер</small><b>Мария</b></div></div>
+ <h1 id="ttl">Грузия в кармане</h1>
+ <div class="seg" role="tablist"><button id="m-trip" class="on">Еду в Грузию</button><button id="m-home">Ищу жильё</button></div>
+</header>
+
+<main id="v-trip">
+<style>
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.now div{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
+.now small{display:block;font-size:13px;color:var(--mut)}
+.now b{font-size:17px;display:block;margin-top:2px}
+.ok{color:#2E8B57}
+.wt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:start;cursor:pointer;min-height:44px}
+.wt #wn{color:var(--g2);font-weight:700}
+.wt #wn:after{content:' ›'}
+.wx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:8px}
+.wx .chips{display:flex;gap:6px;flex-wrap:wrap}
+.wx .chips button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.wx .chips button.on{background:var(--g);border-color:var(--g);color:var(--cream)}
+.wv{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.wv b{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.wv span{color:var(--mut)}.warn{color:#C2410C}
+.chk{background:var(--card);border-radius:22px;padding:16px;border:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--g2);width:0;transition:width .3s}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
+.chk label span small{display:block;color:var(--mut);font-size:13px}
+.dst{flex:0 0 72%;scroll-snap-align:start;border-radius:22px;padding:16px;color:var(--cream);min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.dst h3{font-size:22px;font-weight:800}
+.dst p{margin:4px 0 0;font-size:14px;opacity:.92}
+.dst em{position:absolute;top:14px;left:16px;font-style:normal;font-size:13px;font-weight:700;background:rgba(239,234,224,.2);padding:4px 10px;border-radius:99px}
+.lnk{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:8px;text-decoration:none;color:inherit;min-height:56px}
+.lnk b{font-weight:700}.lnk small{display:block;color:var(--mut);font-size:13px}
+.lnk:after{content:"›";font-size:24px;color:var(--mut)}
+</style>
+<section class="sec">
+ <h2>Сегодня в Грузии</h2>
+ <div class="now">
+  <div><small>Курс за 1 ₾</small><b>29,40 ₽</b><b>$0,37</b></div>
+  <div><small>Крестовый перевал</small><b class="ok">Открыт</b></div>
+  <button class="wt" id="wc" aria-label="Сменить город"><small id="wn"></small><b id="wt"></b><small id="wd"></small></button>
+ </div>
+ <p class="demo">Демо-данные. Нажмите на погоду, чтобы сменить город. В рабочей версии курс Нацбанка, перевал и погода обновляются сами</p>
+</section>
+
+<section class="sec">
+ <div class="chk">
+  <h2 style="margin:0">Перед поездкой</h2>
+  <div class="bar"><i id="pb"></i></div>
+  <small id="pt" style="color:var(--mut);font-size:13px"></small>
+  <div id="cl"></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Куда поехать зимой</h2>
+ <div class="row" id="dl"></div>
+</section>
+
+<section class="sec">
+ <h2>Путеводитель</h2>
+ <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/7"><span><b>Едем в Грузию</b><small>Въезд, страховка, деньги, связь</small></span></a>
+ <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/228"><span><b>Дороги и машина</b><small>Перевалы, аренда, резина, ДТП</small></span></a>
+ <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/229"><span><b>Куда поехать и что посмотреть</b><small>Маршруты, еда, где остановиться</small></span></a>
+ <a class="lnk" href="https://t.me/AngelsInvestmentGeorgia/1"><span><b>Обсуждение и вопросы</b><small>Спросите, вам ответят</small></span></a>
+</section>
+</main>
+
+<main id="v-home" hidden>
+<style>
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.q h3{font-size:15px;color:var(--mut);font-weight:600;margin:14px 0 8px}
+.q h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.chips button.on{background:var(--g);border-color:var(--g);color:var(--cream)}
+input[type=range]{width:100%;accent-color:var(--g);height:44px}
+.big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.of{flex:0 0 84%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.of img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.of div{padding:14px 16px 16px}
+.of h3{font-size:19px;font-weight:800}
+.of small{color:var(--mut);font-size:13px}
+.of dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:15px}
+.of dt{color:var(--mut)}.of dd{margin:0;font-weight:800;text-align:end}
+.tag{display:inline-block;background:var(--mint);color:#173F35;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.cta{display:block;width:100%;border:0;background:var(--g);color:var(--cream);font-weight:800;padding:14px;border-radius:16px;cursor:pointer;min-height:48px}
+.cta.alt{background:none;color:var(--g);border:1.5px solid var(--g)}
+.empty{padding:20px;text-align:center;color:var(--mut)}
+.calc{background:var(--g);color:var(--cream);border-radius:22px;padding:16px}
+.calc label{display:block;font-size:14px;margin-top:10px;color:var(--mint)}
+.calc .big{margin-top:12px}
+</style>
+<section class="sec">
+ <div class="q">
+  <h3>Зачем квартира</h3>
+  <div class="chips" id="f-goal"><button data-v="live" class="on">Жить</button><button data-v="rent">Сдавать</button><button data-v="inv">Вложить</button></div>
+  <h3>Город</h3>
+  <div class="chips" id="f-city"><button data-v="all" class="on">Неважно</button><button data-v="Тбилиси">Тбилиси</button><button data-v="Батуми">Батуми</button></div>
+  <h3>Сколько готовы платить в месяц</h3>
+  <div class="big" id="bv"></div>
+  <input type="range" id="budget" min="400" max="3000" step="50" value="1000" aria-label="Бюджет в месяц">
+  <h3>Первый взнос</h3>
+  <div class="chips" id="f-down"><button data-v="any" class="on">Есть</button><button data-v="zero">Хочу без взноса</button></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2 id="rh">Подходит вам</h2>
+ <div class="row" id="ol"></div>
+ <p class="demo">Новогодние акции застройщиков до 7 января, Parallel до 31 декабря</p>
+</section>
+
+<section class="sec">
+ <div class="calc">
+  <h2 style="margin:0">Посчитать рассрочку</h2>
+  <label for="cp">Цена квартиры, $</label><input type="range" id="cp" min="50000" max="300000" step="1000" value="120000">
+  <label for="cd">Первый взнос, %</label><input type="range" id="cd" min="0" max="50" step="5" value="10">
+  <label for="cm">Срок, месяцев</label><input type="range" id="cm" min="6" max="60" step="6" value="36">
+  <div class="big" id="cr"></div>
+  <small id="cs" style="color:var(--mint)"></small>
+ </div>
+</section>
+
+<section class="sec">
+ <button class="cta" id="lead">Подобрать с экспертом</button>
+ <p class="demo" id="lm">В Telegram имя и контакт подставятся сами, без анкет</p>
+</section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;max-width:480px;width:100%}
+nav button{flex:1;border:0;background:none;padding:6px 0;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.on{color:var(--g)}
+:root[data-theme=dark] nav button.on{color:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button.on{color:var(--mint)}}
+</style>
+<nav><div>
+ <button id="n-trip" class="on"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg>Поездка</button>
+ <button id="n-home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Жильё</button>
+ <button id="n-ask"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Вопрос</button>
+</div></nav>
+
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg&&tg.initData!==undefined){try{tg.ready();tg.expand();const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.first_name){document.querySelector('.hi b').textContent=u.first_name;document.querySelector('.av').textContent=u.first_name[0].toUpperCase();}
+ const h=new Date().getHours();document.querySelector('.hi small').textContent=h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink(a.href);}});}catch(e){}}
+const goTG=u=>{if(tg&&tg.openTelegramLink&&tg.initData)tg.openTelegramLink(u);else location.href=u;};
+
+const S=(()=>{try{return JSON.parse(localStorage.getItem('ang')||'{}')}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem('ang',JSON.stringify(S))}catch(e){}};
+
+const CL=[["Страховка","Обязательна с 1 января 2026, оформите до вылета"],["Наличные","Немного долларов или лари на такси и рынок"],["Сим-карта или eSIM","Magti, Silknet, Cellfie: продаются прямо в аэропорту"],["Офлайн-карты","Скачайте карту Грузии: в горах связь пропадает"],["Номер 112","Единый экстренный номер: полиция, скорая, спасатели"]];
+S.ch=S.ch||[];
+const drawCL=()=>{$('cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${S.ch[i]?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
+ const n=S.ch.filter(Boolean).length;$('pb').style.width=n/CL.length*100+'%';$('pt').textContent=n===CL.length?'Всё готово, хорошей поездки':`Готово ${n} из ${CL.length}`;};
+$('cl').addEventListener('change',e=>{S.ch[+e.target.id.slice(1)]=e.target.checked;save();drawCL();});
+drawCL();
+
+const W=[["Тбилиси","+6°","облачно"],["Батуми","+11°","солнечно"],["Гудаури","−6°","снег"],["Казбеги","−9°","ясно"]];
+S.w=S.w||'0';
+const drawW=()=>{const w=W[+S.w];$('wn').textContent=w[0];$('wt').textContent=w[1];$('wd').textContent=w[2];};
+$('wc').onclick=()=>{S.w=String((+S.w+1)%W.length);save();drawW();};drawW();
+const D=[["Казбеги","Горы и церковь Гергети, 3 часа от Тбилиси","#2F3D25,#386858","Снежно"],["Гудаури","Лыжи для всех уровней, рядом с перевалом","#1F5A4A,#4F8F7A","Лыжи"],["Сванетия","Местия и Тетнулди: фрирайд и башни","#173F35,#2E2F31","Фрирайд"],["Кахетия","Вино и Сигнахи, теплее, чем в горах","#5A4632,#386858","Тепло"],["Батуми","Море зимой, мягкая погода и тишина","#1F4A5A,#386858","Тепло"]];
+$('dl').innerHTML=D.map(d=>`<div class="dst" style="background:linear-gradient(160deg,${d[2]})"><em>${d[3]}</em><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+
+const O=[
+ {n:"ЖК Hisni",c:"Тбилиси",img:"img/hisni.jpg",t:"Скидка 14%",price:143636,op:[[7182,479],[0,718]],note:"1+1, вид на Мтацминду",g:["live","inv"]},
+ {n:"Terrametric",c:"Тбилиси",img:"img/ter.jpg",t:"Терраса в подарок",price:258601,op:[[51720,2456]],note:"146 м², бассейн, сосны",g:["live"]},
+ {n:"Chantan",c:"Тбилиси",img:"img/chan.jpg",t:"Без взноса",price:80100,op:[[0,760]],note:"Студия от Biograpi Living",g:["rent","inv","live"]},
+ {n:"Metropol Parallel",c:"Батуми",img:"img/par.jpg",t:"0% на 17 месяцев",price:85337,op:[[0,5020],[17067,1000]],note:"1+1 у Аллеи Героев",g:["rent","inv"]},
+ {n:"ЖК Imperial",c:"Батуми",img:"img/imp.jpg",t:"Последняя такая",price:82950,op:[[8295,790]],note:"47 м², клубный дом у моря",g:["rent","inv","live"]}];
+const f=S.f||{goal:"live",city:"all",down:"any",budget:1000};
+const fmt=n=>'$'+Math.round(n).toLocaleString('ru-RU');
+const chips=(id,k)=>{const el=$(id);el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===f[k]));el.onclick=e=>{if(!e.target.dataset.v)return;f[k]=e.target.dataset.v;S.f=f;save();chips(id,k);drawO();};};
+const drawO=()=>{$('bv').textContent=fmt(f.budget)+' в месяц';$('budget').value=f.budget;
+ const r=O.map(o=>{const ops=f.down==='zero'?o.op.filter(x=>x[0]===0):o.op;const b=ops.sort((a,z)=>a[1]-z[1])[0];return b&&{...o,dv:b[0],m:b[1]}}).filter(o=>o&&(f.city==='all'||o.c===f.city)&&o.g.includes(f.goal)&&o.m<=f.budget);
+ $('rh').textContent=r.length?`Подходит вам: ${r.length}`:'Подходит вам';
+ $('ol').innerHTML=r.length?r.map(o=>`<article class="of"><img src="${o.img}" alt="${o.n}"><div><span class="tag">${o.t}</span><h3>${o.n}</h3><small>${o.c} · ${o.note}</small><dl><dt>Цена</dt><dd>${fmt(o.price)}</dd><dt>Взнос</dt><dd>${fmt(o.dv)}</dd><dt>Платёж</dt><dd>${fmt(o.m)} в мес.</dd></dl><button class="cta alt" data-n="${o.n}">Хочу расчёт</button></div></article>`).join(''):`<div class="empty">Под этот бюджет акций сейчас нет. Увеличьте сумму или оставьте заявку: эксперт найдёт похожее</div>`;};
+chips('f-goal','goal');chips('f-city','city');chips('f-down','down');
+$('budget').oninput=e=>{f.budget=+e.target.value;S.f=f;save();drawO();};
+drawO();
+
+const calc=()=>{const p=+$('cp').value,d=+$('cd').value,m=+$('cm').value,dv=p*d/100;
+ $('cr').textContent=fmt((p-dv)/m)+' в месяц';$('cs').textContent=`Цена ${fmt(p)} · взнос ${fmt(dv)} · ${m} мес. без процентов`;};
+['cp','cd','cm'].forEach(i=>$(i).oninput=calc);calc();
+
+const lead=n=>{$('lm').textContent=n?`Демо: заявка на ${n} ушла бы эксперту с вашим именем из Telegram`:'Демо: заявка ушла бы эксперту с вашим именем из Telegram';};
+$('lead').onclick=()=>lead();
+$('ol').onclick=e=>{if(e.target.dataset.n)lead(e.target.dataset.n);};
+
+const show=v=>{$('v-trip').hidden=v!=='trip';$('v-home').hidden=v!=='home';$('m-trip').classList.toggle('on',v==='trip');$('m-home').classList.toggle('on',v==='home');$('n-trip').classList.toggle('on',v==='trip');$('n-home').classList.toggle('on',v==='home');$('ttl').textContent=v==='trip'?'Грузия в кармане':'Своя квартира в Грузии';S.v=v;save();scrollTo(0,0);};
+$('m-trip').onclick=$('n-trip').onclick=()=>show('trip');
+$('m-home').onclick=$('n-home').onclick=()=>show('home');
+$('n-ask').onclick=()=>goTG('https://t.me/AngelsInvestmentGeorgia/1');
+show(S.v||'trip');
+}
+</script>
+</body>
+</html>
